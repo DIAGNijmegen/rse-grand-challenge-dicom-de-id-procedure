@@ -6,14 +6,20 @@ from bs4 import BeautifulSoup
 from dicom_deid.procedure_generation import DICOMStandard, Procedure
 
 verbose_action = {
-    "D": "Replace with a non-zero length value that may be a "
-    "dummy value and consistent with the VR (D)",
-    "Z": "Replace with a zero length value, or a non-zero length "
-    "value that may be a dummy value and consistent with the VR (Z)",
+    "D": (
+        "Replace with a non-zero length value that may be a "
+        "dummy value and consistent with the VR (D)"
+    ),
+    "Z": (
+        "Replace with a zero length value, or a non-zero length "
+        "value that may be a dummy value and consistent with the VR (Z)"
+    ),
     "X": "Remove (X)",
     "K": "Keep (K)",
-    "U": "Replace with a non-zero length UID that is internally "
-    "consistent within a set of Instances (U)",
+    "U": (
+        "Replace with a non-zero length UID that is internally "
+        "consistent within a set of Instances (U)"
+    ),
     "R": "Reject the entire DICOM file (R)",
 }
 
@@ -27,7 +33,7 @@ verbose_type = {
     "1": "Required with valid value (1)",
     "1C": "Conditional; required with valid value if condition is met (1C)",
     "2": "Required; value may be empty (2)",
-    "2C": "Conditional; must be present but " "can be empty if condition is met (2C)",
+    "2C": "Conditional; must be present but can be empty if condition is met (2C)",
     "3": "Optional (3)",
 }
 
